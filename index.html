@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mercado ZEBU</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f9f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* ===== CABEÇALHO ===== */
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #fa0303, #fc0303);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        .logo-container img {
+            height: 50px;
+            width: auto;
+            border-radius: 12px;
+            border: 2px solid #fff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .logo-container span {
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+        
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: #fff;
+            border-radius: 30px;
+            padding: 8px 15px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            flex: 1;
+            max-width: 400px;
+        }
+        
+        .search-bar:hover {
+            transform: scale(1.02);
+        }
+        
+        .search-bar input {
+            border: none;
+            outline: none;
+            padding: 10px 15px;
+            border-radius: 30px;
+            width: 100%;
+            font-size: 1rem;
+        }
+        
+        .search-bar button {
+            background: #ffcc00;
+            color: #000;
+            border: none;
+            padding: 10px 15px;
+            margin-left: 5px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .search-bar button:hover {
+            background: #ffaa00;
+            color: #fff;
+            transform: scale(1.05);
+        }
+        
+        .contact-admin {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            animation: fadeIn 1.5s ease-out;
+        }
+        
+        .contact-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        }
+        
+        .contact-info i {
+            color: #ffeb3b;
+            animation: pulse 1.5s infinite;
+        }
+        
+        .admin-btn {
+            background: #ff5722;
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .admin-btn:hover {
+            background: #e64a19;
+            transform: scale(1.05);
+        }
+        
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.8rem;
+            color: #fff;
+            padding: 8px 12px;
+            transition: all 0.3s;
+        }
+        
+        .cart-icon:hover {
+            transform: scale(1.1);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: #ff5722;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 8px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            min-width: 20px;
+            text-align: center;
+        }
+        
+        .promo-icons {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .promo-icons i {
+            font-size: 1.5rem;
+            color: #ffeb3b;
+            animation: bounce 2s infinite;
+        }
+        
+        /* ===== MODAL DO CARRINHO ===== */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s;
+        }
+        
+        .cart-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .close {
+            color: #aaa;
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .close:hover {
+            color: #000;
+        }
+        
+        .cart-items {
+            margin: 20px 0;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .item-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+        }
+        
+        .item-info img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        
+        .item-details {
+            flex-grow: 1;
+        }
+        
+        .item-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .item-price {
+            color: #2b8a3e;
+            font-weight: bold;
+        }
+        
+        .item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .quantity-btn {
+            background: #fd0303;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        
+        .quantity-btn:hover {
+            background: #2b8a3e;
+        }
+        
+        .remove-btn {
+            background: #ff5722;
+            margin-left: 10px;
+        }
+        
+        .cart-total {
+            text-align: right;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 20px 0;
+            padding-top: 15px;
+            border-top: 2px solid #eee;
+        }
+        
+        .checkout-btn {
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .checkout-btn:hover {
+            background: #1ebe57;
+        }
+        
+        /* ===== SEÇÃO DE PRODUTOS ===== */
+        .products-section {
+            padding: 30px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .products-section h2 {
+            text-align: center;
+            color: #2b8a3e;
+            margin-bottom: 25px;
+            font-size: 2.2rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .products-section h2:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #ffcc00;
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            padding: 0 10px;
+        }
+        
+        .filter-buttons button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            background: #256c32;
+            color: #fff;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .filter-buttons button:hover {
+            background: #ff1504;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        .filter-buttons button.active {
+            background: #ffcc00;
+            color: #000;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .product-card {
+            background: #fff;
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: contain;
+            margin-bottom: 15px;
+            border-radius: 10px;
+        }
+        
+        .product-card h3 {
+            font-size: 1.2rem;
+            margin: 10px 0;
+            color: #333;
+            flex-grow: 1;
+        }
+        
+        .product-card p {
+            margin: 8px 0;
+            color: #2b8a3e;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+        
+        .product-card .promo {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: #ff5722;
+            color: #fff;
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        
+        .add-to-cart-btn {
+            margin-top: 15px;
+            display: inline-block;
+            background: #256c32;
+            color: #fff;
+            padding: 10px 15px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+            cursor: pointer;
+            border: none;
+            width: 100%;
+        }
+        
+        .add-to-cart-btn:hover {
+            background: #2b8a3e;
+        }
+        
+        /* ===== CALENDÁRIO ===== */
+        .calendar-container {
+            max-width: 600px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            padding: 25px;
+        }
+        
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .calendar-nav {
+            background: #256c32;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+        
+        .calendar-nav:hover {
+            background: #2b8a3e;
+        }
+        
+        .calendar-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #256c32;
+        }
+        
+        .calendar table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+        
+        .calendar th, .calendar td {
+            padding: 12px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .calendar th {
+            background: #06df84;
+            color: #fff;
+            font-weight: bold;
+        }
+        
+        .calendar td {
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .calendar td:hover {
+            background: #e8f5e9;
+        }
+        
+        .current-day {
+            background-color: #2b8a3e !important;
+            color: white;
+            font-weight: bold;
+        }
+        
+        /* ===== RODAPÉ ===== */
+        footer {
+            background: #f80a02;
+            color: #fff;
+            text-align: center;
+            padding: 25px 15px;
+            margin-top: 50px;
+        }
+        
+        footer p {
+            margin: 5px 0;
+        }
+        
+        /* ===== ANIMAÇÕES ===== */
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        /* ===== RESPONSIVIDADE ===== */
+        @media (max-width: 1024px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 15px;
+            }
+            
+            .search-bar {
+                width: 100%;
+                max-width: none;
+                margin: 10px 0;
+            }
+            
+            .contact-admin {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+                gap: 15px;
+            }
+            
+            .filter-buttons {
+                overflow-x: auto;
+                justify-content: flex-start;
+                padding-bottom: 10px;
+            }
+            
+            .filter-buttons button {
+                flex-shrink: 0;
+            }
+            
+            .calendar-container {
+                margin: 30px 15px;
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .logo-container span {
+                font-size: 1.5rem;
+            }
+            
+            .cart-content {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== CABEÇALHO ===== -->
+    <div class="header-top">
+        <div class="logo-container">
+            <img src="logo.png" alt="Logo do Mercado ZEBU">
+            <span>Mercado ZEBU</span>
+        </div>
+        
+        <div class="search-bar">
+            <input id="search" type="text" placeholder="O que você está procurando?">
+            <button onclick="doSearch()"><i class="fas fa-search"></i></button>
+        </div>
+        
+        <div class="contact-admin">
+            <div class="contact-info">
+                <i class="fas fa-phone"></i>
+                <strong id="contactLabel">(12) 3921-0168</strong>
+            </div>
+            <button class="admin-btn" onclick="openAdmin()">Painel (Admin)</button>
+        </div>
+        
+        <div class="cart-icon" onclick="openCart()">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count" id="cartCount">0</span>
+        </div>
+        
+        <div class="promo-icons">
+            <i class="fas fa-tag"></i>
+            <i class="fas fa-bolt"></i>
+            <i class="fas fa-gift"></i>
+        </div>
+    </div>
+
+    <!-- ===== MODAL DO CARRINHO ===== -->
+    <div id="cartModal" class="cart-modal">
+        <div class="cart-content">
+            <span class="close" onclick="closeCart()">&times;</span>
+            <h2>Seu Carrinho de Compras</h2>
+            <div class="cart-items" id="cartItems">
+                <p id="emptyCartMessage">Seu carrinho está vazio.</p>
+            </div>
+            <div class="cart-total">Total: R$ <span id="cartTotal">0,00</span></div>
+            <button class="checkout-btn" onclick="checkoutWhatsApp()">
+                <i class="fab fa-whatsapp"></i> Finalizar Pedido via WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <!-- ===== SEÇÃO DE PRODUTOS ===== -->
+    <div class="products-section">
+        <h2>Promoções da Semana</h2>
+        
+        <div class="filter-buttons">
+            <button onclick="filterProducts('all')" class="active">Todos</button>
+            <button onclick="filterProducts('mercearia')">Mercearia</button>
+            <button onclick="filterProducts('acougue')">Açougue</button>
+            <button onclick="filterProducts('hortifruti')">Hortifruti</button>
+            <button onclick="filterProducts('higiene')">Higiene</button>
+            <button onclick="filterProducts('padaria')">Padaria</button>
+            <button onclick="filterProducts('bebidas')">Bebidas</button>
+            <button onclick="filterProducts('laticinios')">Laticínios</button>
+            <button onclick="filterProducts('limpeza')">Limpeza</button>
+        </div>
+        
+        <div class="products-grid" id="productsGrid">
+            <!-- Produtos serão carregados via JavaScript -->
+        </div>
+    </div>
+
+    <!-- ===== CALENDÁRIO ===== -->
+    <div class="calendar-container">
+        <div class="calendar-header">
+            <button class="calendar-nav" onclick="changeMonth(-1)">❮</button>
+            <h3 class="calendar-title" id="monthYear"></h3>
+            <button class="calendar-nav" onclick="changeMonth(1)">❯</button>
+        </div>
+        <div class="calendar">
+            <table id="calendarTable">
+                <thead>
+                    <tr>
+                        <th>Dom</th>
+                        <th>Seg</th>
+                        <th>Ter</th>
+                        <th>Qua</th>
+                        <th>Qui</th>
+                        <th>Sex</th>
+                        <th>Sáb</th>
+                    </tr>
+                </thead>
+                <tbody id="calendarBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ===== RODAPÉ ===== -->
+    <footer>
+        <p>&copy; 2025 Mercado ZEBU. Todos os direitos reservados.</p>
+        <p>Endereço: Av.Pico das Aulhas negras 725 - Altos de Santana - São Paulo/SP</p>
+        <p> WhatsApp: (12) 392210168</p>
+    </footer>
+
+    <script>
+        // ===== VARIÁVEIS GLOBAIS =====
+        let cart = [];
+        let currentDate = new Date();
+        let products = [];
+
+        // ===== DADOS DOS PRODUTOS =====
+        function initializeProducts() {
+            products = [
+                // MERCEARIA (10 produtos)
+                { id: 1, name: "Arroz Branco Tipo 1", price: 24.90, category: "mercearia", image: "arroz.png", promo: "Oferta" },
+                { id: 2, name: "Feijão Carioca", price: 8.50, category: "mercearia", image: "feij.png", promo: "" },
+                { id: 3, name: "Açúcar Refinado", price: 4.20, category: "mercearia", image: "açucarref.png", promo: "" },
+                { id: 4, name: "Óleo de Soja", price: 6.90, category: "mercearia", image: "oleo.png", promo: "" },
+                { id: 5, name: "Macarrão Espaguete", price: 3.80, category: "mercearia", image: "maca.png", promo: "Novo" },
+                { id: 6, name: "Farinha de Trigo", price: 4.50, category: "mercearia", image: "farinha.png", promo: "" },
+                { id: 7, name: "Café em Pó 3 Corações", price: 12.90, category: "mercearia", image: "cafe.png", promo: "" },
+                { id: 8, name: "Sal Refinado", price: 2.50, category: "mercearia", image: "salref.png", promo: "" },
+                { id: 9, name: "Molho de Tomate", price: 3.20, category: "mercearia", image: "molhoto.png", promo: "Promo" },
+                { id: 10, name: "Biscoito Cream Cracker", price: 3.90, category: "mercearia", image: "biscoitocrem.png", promo: "" },
+
+                // AÇOUGUE (10 produtos)
+                { id: 11, name: "Alcatra Bovina (kg)", price: 39.90, category: "acougue", image: "alca.png", promo: "Promo" },
+                { id: 12, name: "Picanha Bovina (kg)", price: 69.90, category: "acougue", image: "pianhab.jpeg", promo: "" },
+                { id: 13, name: "Contrafilé (kg)", price: 45.90, category: "acougue", image: "cotra file.png", promo: "" },
+                { id: 14, name: "Peito de Frango (kg)", price: 16.90, category: "acougue", image: "filefrango.png", promo: "Oferta" },
+                { id: 15, name: "Coxa c/ Sobre Coxa(kg)", price: 12.90, category: "acougue", image: "coxa.png", promo: "" },
+                { id: 16, name: "Linguiça Toscana (kg)", price: 24.90, category: "acougue", image: "ling.png", promo: "" },
+                { id: 17, name: "Maminha (kg)", price: 32.90, category: "acougue", image: "mainha.png", promo: "" },
+                { id: 18, name: "Picanha Suina(kg)", price: 14.90, category: "acougue", image: "suina.png", promo: "Novo" },
+                { id: 19, name: "Costela Bovina (kg)", price: 35.90, category: "acougue", image: "costela bo.png", promo: "" },
+                { id: 20, name: "Salsicha Hot Dog (500g)", price: 8.90, category: "acougue", image: "salsicha.png", promo: "" },
+
+                // HORTIFRUTI (10 produtos)
+                { id: 21, name: "Banana Prata (kg)", price: 4.90, category: "hortifruti", image: "ban.jpeg", promo: "Promo" },
+                { id: 22, name: "Maçã Fuji (kg)", price: 8.90, category: "hortifruti", image: "maçã.jpeg", promo: "" },
+                { id: 23, name: "Laranja Pera (kg)", price: 3.90, category: "hortifruti", image: "lar.jpeg", promo: "Oferta" },
+                { id: 24, name: "Tomate (kg)", price: 5.90, category: "hortifruti", image: "tomate.png", promo: "" },
+                { id: 25, name: "Alface Crespa (un)", price: 2.50, category: "hortifruti", image: "alface.png", promo: "" },
+                { id: 26, name: "Cenoura (kg)", price: 3.90, category: "hortifruti", image: "cenoura.png", promo: "" },
+                { id: 27, name: "Batata Inglesa (kg)", price: 4.20, category: "hortifruti", image: "batatain.png", promo: "Novo" },
+                { id: 28, name: "Cebola (kg)", price: 5.50, category: "hortifruti", image: "cebola.png", promo: "" },
+                { id: 29, name: "Limão Taiti (kg)", price: 3.50, category: "hortifruti", image: "limãot.png", promo: "" },
+                { id: 30, name: "Abóbora Moranga (kg)", price: 3.20, category: "hortifruti", image: "abobora.png", promo: "" },
+
+                // HIGIENE (10 produtos)
+                { id: 31, name: "Sabonete Líquido", price: 8.90, category: "higiene", image: "sabonte.png", promo: "Promo" },
+                { id: 32, name: "Shampoo Anticaspa", price: 12.90, category: "higiene", image: "sham.png", promo: "" },
+                { id: 33, name: "Creme Dental", price: 4.50, category: "higiene", image: "creme.png", promo: "Oferta" },
+                { id: 34, name: "Desodorante Aerosol", price: 11.90, category: "higiene", image: "desol.png", promo: "" },
+                { id: 35, name: "Papel Higiênico (16 rolos)", price: 18.90, category: "higiene", image: "papel.png", promo: "" },
+                { id: 36, name: "Condicionador", price: 10.90, category: "higiene", image: "cond.png", promo: "" },
+                { id: 37, name: "Escova de Dentes", price: 5.90, category: "higiene", image: "escova.png", promo: "Novo" },
+                { id: 38, name: "Fio Dental", price: 6.50, category: "higiene", image: "fio.png", promo: "" },
+                { id: 39, name: "Hidratante Corporal", price: 14.90, category: "higiene", image: "hidratante.png", promo: "" },
+                { id: 40, name: "Absorvente (16 unidades)", price: 9.90, category: "higiene", image: "absolvente.png", promo: "" },
+
+                // PADARIA (10 produtos)
+                { id: 41, name: "Pão Francês (kg)", price: 12.90, category: "padaria", image: "pao.png", promo: "Promo" },
+                { id: 42, name: "Bolo de Chocolate (500g)", price: 15.90, category: "padaria", image: "bolog.png", promo: "" },
+                { id: 43, name: "Biscoito Recheado", price: 3.50, category: "padaria", image: "biscoito.png", promo: "Oferta" },
+                { id: 44, name: "Rosca Doce", price: 6.90, category: "padaria", image: "rosca.png", promo: "" },
+                { id: 45, name: "Croissant", price: 4.50, category: "padaria", image: "cro.png", promo: "" },
+                { id: 46, name: "Pão de Forma (500g)", price: 7.90, category: "padaria", image: "paode.png", promo: "" },
+                { id: 47, name: "Sonho", price: 3.90, category: "padaria", image: "sonho.png", promo: "Novo" },
+                { id: 48, name: "Baguete", price: 4.20, category: "padaria", image: "baq.png", promo: "" },
+                { id: 49, name: "Torta de Frango (400g)", price: 12.90, category: "padaria", image: "torta.png", promo: "" },
+                { id: 50, name: "Biscoito de Polvilho", price: 5.90, category: "padaria", image: "biscoito.png", promo: "" },
+
+                // BEBIDAS (10 produtos)
+                { id: 51, name: "Refrigerante Cola (2L)", price: 8.90, category: "bebidas", image: "coca.png", promo: "Promo" },
+                { id: 52, name: "Suco de Laranja (1L)", price: 6.90, category: "bebidas", image: "sucola.png", promo: "" },
+                { id: 53, name: "Água de Coco (500ml)", price: 2.50, category: "bebidas", image: "coco.png", promo: "Oferta" },
+                { id: 54, name: "Cerveja (350ml)", price: 3.20, category: "bebidas", image: "cerv.png", promo: "" },
+                { id: 55, name: "Energético (250ml)", price: 7.90, category: "bebidas", image: "ene.png", promo: "" },
+                { id: 56, name: "Vinho Seco (750ml)", price: 24.90, category: "bebidas", image: "vinho.png", promo: "" },
+                { id: 57, name: "Refrigerante Guaraná (2L)", price: 8.50, category: "bebidas", image: "ant.png", promo: "Novo" },
+                { id: 58, name: "Chá Gelado (1,5L)", price: 5.90, category: "bebidas", image: "cha.png", promo: "" },
+                { id: 59, name: "Água com Gás (500ml)", price: 3.20, category: "bebidas", image: "gas.png", promo: "" },
+                { id: 60, name: "Gim Taquaray (90mL)", price: 8.90, category: "bebidas", image: "gim.png", promo: "" },
+
+                // LATICÍNIOS (10 produtos)
+                { id: 61, name: "Leite Integral (1L)", price: 4.50, category: "laticinios", image: "lei.png", promo: "Promo" },
+                { id: 62, name: "Queijo Mussarela (kg)", price: 32.90, category: "laticinios", image: "queijom.png", promo: "" },
+                { id: 63, name: "Iogurte Natural (170g)", price: 6.90, category: "laticinios", image: "gut.png", promo: "Oferta" },
+                { id: 64, name: "Manteiga com Sal (200g)", price: 8.90, category: "laticinios", image: "mat.png", promo: "" },
+                { id: 65, name: "Requeijão Cremoso (200g)", price: 6.50, category: "laticinios", image: "req.png", promo: "" },
+                { id: 66, name: "Presunto Fatiado (100g)", price: 9.80, category: "laticinios", image: "presun.png", promo: "" },
+                { id: 67, name: "Salame (100g)", price: 34.90, category: "laticinios", image: "salamec.png", promo: "Novo" },
+                { id: 68, name: "Iogurte de Morango (170g)", price: 12.20, category: "laticinios", image: "iogmor.png", promo: "" },
+                { id: 69, name: "Creme de Leite (200g)", price: 3.90, category: "laticinios", image: "creleite.png", promo: "" },
+                { id: 70, name: "Queijo Coalho (400g)", price: 16.90, category: "laticinios", image: "coalho.png", promo: "" },
+
+                // LIMPEZA (10 produtos)
+                { id: 71, name: "Desinfetante (500ml)", price: 9.90, category: "limpeza", image: "desinf.png", promo: "Promo" },
+                { id: 72, name: "Detergente Líquido (500ml)", price: 2.90, category: "limpeza", image: "det.png", promo: "" },
+                { id: 73, name: "Sabão em Pó (1kg)", price: 12.90, category: "limpeza", image: "sabãopo.png", promo: "Oferta" },
+                { id: 74, name: "Água Sanitária (1L)", price: 4.50, category: "limpeza", image: "aguasan.png", promo: "" },
+                { id: 75, name: "Amaciante de Roupas (1L)", price: 10.90, category: "limpeza", image: "amaciante.png", promo: "" },
+                { id: 76, name: "Limpa Vidros (500ml)", price: 8.90, category: "limpeza", image: "limpa.png", promo: "" },
+                { id: 77, name: "Pasta assolan (500g)", price: 7.90, category: "limpeza", image: "pasta.png", promo: "Novo" },
+                { id: 78, name: "Desengordurante (500ml)", price: 9.50, category: "limpeza", image: "veja.png", promo: "" },
+                { id: 79, name: "Álcool 70% (500ml)", price: 6.90, category: "limpeza", image: "alco.png", promo: "" },
+                { id: 80, name: "Lustra Móveis (250ml)", price: 11.90, category: "limpeza", image: "lustra.png", promo: "" }
+            ];
+        }
+
+        // ===== FUNÇÕES DO CARRINHO =====
+        function openCart() {
+            document.getElementById('cartModal').style.display = 'block';
+            updateCartDisplay();
+        }
+
+        function closeCart() {
+            document.getElementById('cartModal').style.display = 'none';
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    quantity: 1
+                });
+            }
+            
+            updateCartCount();
+            updateCartDisplay();
+            
+            // Feedback visual
+            const addButton = event.target;
+            const originalText = addButton.innerHTML;
+            addButton.innerHTML = '<i class="fas fa-check"></i> Adicionado';
+            addButton.style.background = '#4CAF50';
+            
+            setTimeout(() => {
+                addButton.innerHTML = originalText;
+                addButton.style.background = '';
+            }, 1500);
+        }
+
+        function updateCartCount() {
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            document.getElementById('cartCount').textContent = totalItems;
+        }
+
+        function updateCartDisplay() {
+            const cartItemsElement = document.getElementById('cartItems');
+            const emptyCartMessage = document.getElementById('emptyCartMessage');
+            const cartTotalElement = document.getElementById('cartTotal');
+            
+            if (cart.length === 0) {
+                emptyCartMessage.style.display = 'block';
+                cartItemsElement.innerHTML = '<p id="emptyCartMessage">Seu carrinho está vazio.</p>';
+                cartTotalElement.textContent = '0,00';
+                return;
+            }
+            
+            emptyCartMessage.style.display = 'none';
+            
+            let itemsHTML = '';
+            let total = 0;
+            
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                itemsHTML += `
+                    <div class="cart-item">
+                        <div class="item-info">
+                            <img src="${item.image}" alt="${item.name}">
+                            <div class="item-details">
+                                <div class="item-name">${item.name}</div>
+                                <div class="item-price">R$ ${item.price.toFixed(2)}</div>
+                            </div>
+                        </div>
+                        <div class="item-quantity">
+                            <button class="quantity-btn" onclick="changeQuantity(${index}, -1)">-</button>
+                            <span>${item.quantity}</span>
+                            <button class="quantity-btn" onclick="changeQuantity(${index}, 1)">+</button>
+                            <button class="quantity-btn remove-btn" onclick="removeFromCart(${index})">×</button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            cartItemsElement.innerHTML = itemsHTML;
+            cartTotalElement.textContent = total.toFixed(2);
+        }
+
+        function changeQuantity(index, change) {
+            cart[index].quantity += change;
+            
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+            
+            updateCartCount();
+            updateCartDisplay();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartCount();
+            updateCartDisplay();
+        }
+
+        function checkoutWhatsApp() {
+            if (cart.length === 0) {
+                alert('Seu carrinho está vazio!');
+                return;
+            }
+            
+            const phoneNumber = '551140044004';
+            let message = 'Olá, Mercado ZEBU! Gostaria de fazer o seguinte pedido:\n\n';
+            
+            cart.forEach(item => {
+                message += `• ${item.quantity}x ${item.name} - R$ ${(item.price * item.quantity).toFixed(2)}\n`;
+            });
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            message += `\n*Total: R$ ${total.toFixed(2)}*`;
+            message += '\n\nPor favor, confirme o pedido e informe as formas de pagamento e entrega.';
+            
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappURL = `https://wa.me/+5512988461978?text=Bem-vindo!%20fa%C3%A7a%20sue%20pedido.${phoneNumber}?text=${encodedMessage}`;
+            
+            window.open(whatsappURL, '_blank');
+        }
+
+        // ===== FUNÇÕES DO CALENDÁRIO =====
+        function createCalendar(date) {
+            const calendarBody = document.getElementById('calendarBody');
+            const monthYearElement = document.getElementById('monthYear');
+            
+            calendarBody.innerHTML = '';
+            
+            const month = date.getMonth();
+            const year = date.getFullYear();
+            monthYearElement.textContent = date.toLocaleDateString('pt-BR', { 
+                month: 'long', 
+                year: 'numeric' 
+            });
+            
+            const firstDay = new Date(year, month, 1);
+            const lastDay = new Date(year, month + 1, 0);
+            const daysInMonth = lastDay.getDate();
+            const startingDayOfWeek = firstDay.getDay();
+            
+            let row = document.createElement('tr');
+            for (let i = 0; i < startingDayOfWeek; i++) {
+                const emptyCell = document.createElement('td');
+                row.appendChild(emptyCell);
+            }
+            
+            const today = new Date();
+            const isCurrentMonth = today.getMonth() === month && today.getFullYear() === year;
+            
+            for (let day = 1; day <= daysInMonth; day++) {
+                const cell = document.createElement('td');
+                cell.textContent = day;
+                
+                if (isCurrentMonth && day === today.getDate()) {
+                    cell.classList.add('current-day');
+                }
+                
+                row.appendChild(cell);
+                
+                if ((day + startingDayOfWeek) % 7 === 0) {
+                    calendarBody.appendChild(row);
+                    row = document.createElement('tr');
+                }
+            }
+            
+            if (row.cells.length > 0) {
+                calendarBody.appendChild(row);
+            }
+        }
+
+        function changeMonth(change) {
+            currentDate.setMonth(currentDate.getMonth() + change);
+            createCalendar(currentDate);
+        }
+
+        // ===== FUNÇÕES DE PRODUTOS E FILTROS =====
+        function displayProducts() {
+            const productsGrid = document.getElementById('productsGrid');
+            let productsHTML = '';
+            
+            products.forEach(product => {
+                productsHTML += `
+                    <div class="product-card" data-category="${product.category}">
+                        ${product.promo ? `<span class="promo">${product.promo}</span>` : ''}
+                        <img src="${product.image}" alt="${product.name}">
+                        <h3>${product.name}</h3>
+                        <p>R$ ${product.price.toFixed(2)}</p>
+                        <button class="add-to-cart-btn" onclick="addToCart(${product.id})">
+                            <i class="fas fa-cart-plus"></i> Adicionar ao Carrinho
+                        </button>
+                    </div>
+                `;
+            });
+            
+            productsGrid.innerHTML = productsHTML;
+        }
+
+        function filterProducts(category) {
+            const products = document.querySelectorAll('.product-card');
+            const filterButtons = document.querySelectorAll('.filter-buttons button');
+            
+            filterButtons.forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            event.target.classList.add('active');
+            
+            products.forEach(product => {
+                if (category === 'all' || product.dataset.category === category) {
+                    product.style.display = 'block';
+                    setTimeout(() => {
+                        product.style.opacity = '1';
+                        product.style.transform = 'translateY(0)';
+                    }, 10);
+                } else {
+                    product.style.opacity = '0';
+                    product.style.transform = 'translateY(10px)';
+                    setTimeout(() => {
+                        product.style.display = 'none';
+                    }, 300);
+                }
+            });
+        }
+
+        function doSearch() {
+            const query = document.getElementById('search').value.toLowerCase();
+            const products = document.querySelectorAll('.product-card');
+            let found = false;
+
+            products.forEach(product => {
+                const productName = product.querySelector('h3').textContent.toLowerCase();
+                if (productName.includes(query)) {
+                    product.style.display = 'block';
+                    found = true;
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+
+            if (!found && query !== '') {
+                alert('Nenhum produto encontrado para: ' + query);
+            } else if (query === '') {
+                filterProducts('all');
+                document.querySelector('.filter-buttons button').classList.add('active');
+            }
+        }
+
+        function openAdmin() {
+            alert('Abrir painel do admin');
+        }
+
+        // Fechar o modal do carrinho ao clicar fora dele
+        window.onclick = function(event) {
+            const modal = document.getElementById('cartModal');
+            if (event.target === modal) {
+                closeCart();
+            }
+        }
+
+        // ===== INICIALIZAÇÃO =====
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeProducts();
+            displayProducts();
+            createCalendar(currentDate);
+            
+            document.getElementById('search').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    doSearch();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
